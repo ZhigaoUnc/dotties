@@ -1,0 +1,1807 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Home</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                padding: 20px 0 0;
+                background: #000;
+                color: #ccc;
+                font-family: "JetBrains Mono", monospace;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                min-height: 100vh;
+            }
+            .top-header {
+                width: 100%;
+                text-align: center;
+                padding: 28px 20px 20px;
+                border-bottom: 1px solid #1a1a1a;
+            }
+            .layout {
+                width: 100%;
+                max-width: none;
+                display: flex;
+                gap: 72px;
+                align-items: flex-start;
+                justify-content: space-between;
+                padding: 40px 32px;
+            }
+            .main {
+                flex: 1;
+                min-width: 0;
+            }
+            .main .header {
+                text-align: center;
+                border-bottom: 1px solid #1a1a1a;
+                padding-bottom: 28px;
+                margin-bottom: 0;
+            }
+            /* LEFT SIDEBAR */
+            .leftbar {
+                width: 200px;
+                flex-shrink: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+            }
+            .ascii-art {
+                font-family: "JetBrains Mono", monospace;
+                font-size: clamp(10px, 1.3vw, 15px);
+                font-weight: 700;
+                line-height: 1.12;
+                color: #fff;
+                text-shadow: 0 0 24px rgba(255, 255, 255, 0.12);
+                white-space: pre;
+                overflow: hidden;
+                display: inline-block;
+            }
+
+            /* RIGHT SIDEBAR */
+            .sidebar {
+                width: 168px;
+                flex-shrink: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+            }
+            .gh-section {
+                width: 100%;
+            }
+            .gh-label {
+                font-size: 10px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: #888;
+                margin-bottom: 8px;
+                font-weight: 600;
+                text-align: left;
+            }
+            .gh-grid {
+                display: grid;
+                grid-template-columns: repeat(14, 1fr);
+                grid-auto-rows: 12px;
+                gap: 2px;
+                width: 100%;
+                background: transparent;
+            }
+            .gh-cell {
+                width: 100%;
+                height: 12px;
+                border-radius: 2px;
+                cursor: pointer;
+                background: #0d1117;
+                transition: filter 0.1s;
+            }
+            .gh-cell:hover {
+                filter: brightness(1.4);
+                outline: 1px solid #333;
+                z-index: 2;
+                position: relative;
+            }
+            .gh-cell.l0 {
+                background: #0d1117;
+            }
+            .gh-cell.l1 {
+                background: #2e0e0e;
+            }
+            .gh-cell.l2 {
+                background: #5c1a1a;
+            }
+            .gh-cell.l3 {
+                background: #8b2626;
+            }
+            .gh-cell.l4 {
+                background: #c43a3a;
+            }
+            .gh-legend {
+                display: flex;
+                align-items: center;
+                gap: 3px;
+                margin-top: 6px;
+                font-size: 8px;
+                color: #666;
+                justify-content: flex-end;
+            }
+            .gh-legend-cell {
+                width: 8px;
+                height: 8px;
+                display: inline-block;
+            }
+
+            /* INTEGRATED activity */
+            .activity-widget {
+                background: #0a0a0a;
+                border: 1px solid #1a1a1a;
+                border-radius: 8px;
+                padding: 12px 14px;
+                font-size: 11px;
+                line-height: 1.55;
+                color: #ccc;
+                width: 100%;
+            }
+            .label-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 8px;
+                padding-bottom: 6px;
+                border-bottom: 1px solid #1a1a1a;
+            }
+            .label {
+                font-size: 10px;
+                letter-spacing: 1.8px;
+                text-transform: uppercase;
+                color: #777;
+                font-weight: 600;
+            }
+            .status-dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #555;
+                transition: all 0.3s;
+            }
+            .status-dot.active {
+                background: #c43a3a;
+                box-shadow: 0 0 8px rgba(196, 58, 58, 0.7);
+                animation: pulse 2s infinite;
+            }
+            .status-dot.idle {
+                background: #666;
+            }
+            @keyframes pulse {
+                0%,
+                100% {
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 0.6;
+                }
+            }
+            .activity-widget .app {
+                font-weight: 600;
+                font-size: 12.5px;
+                color: #fff;
+                margin-bottom: 4px;
+            }
+            .activity-widget .app.is-idle {
+                color: #888;
+                font-style: italic;
+            }
+            .activity-widget .meter {
+                color: #888;
+                font-size: 10.5px;
+            }
+            .activity-widget .meter .value {
+                color: #ddd;
+            }
+            .gh-tooltip {
+                position: fixed;
+                background: #141414;
+                color: #eee;
+                font-size: 10px;
+                font-family: "JetBrains Mono", monospace;
+                padding: 5px 8px;
+                border-radius: 4px;
+                border: 1px solid #2a2a2a;
+                pointer-events: none;
+                white-space: nowrap;
+                z-index: 9999;
+                display: none;
+            }
+
+            /* Bookmarks */
+            .bm-section {
+                margin-top: 0;
+            }
+            .bm-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+                padding-bottom: 14px;
+            }
+            .bm-title {
+                font-size: 11px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: #888;
+            }
+            .bm-btns {
+                display: flex;
+                gap: 8px;
+            }
+            .bm-btn {
+                font-size: 10px;
+                letter-spacing: 1px;
+                padding: 8px 14px;
+                background: #0a0a0a;
+                border: 1px solid #1a1a1a;
+                color: #888;
+                cursor: pointer;
+                font-family: "JetBrains Mono", monospace;
+                border-radius: 4px;
+                text-transform: uppercase;
+                transition: all 0.15s;
+            }
+            .bm-btn:hover {
+                border-color: #333;
+                color: #ccc;
+            }
+            .bm-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .bm-row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .bm-row-label {
+                font-size: 9px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: #555;
+                min-width: 48px;
+                flex-shrink: 0;
+            }
+            .bm-row-links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+            .bm-pill {
+                padding: 4px 12px;
+                background: #0a0a0a;
+                border: 1px solid #1a1a1a;
+                border-radius: 12px;
+                text-decoration: none;
+                color: #bbb;
+                font-size: 11px;
+                transition: all 0.15s;
+                line-height: 1.6;
+            }
+            .bm-pill:hover {
+                border-color: #444;
+                color: #fff;
+            }
+
+            .bm-empty {
+                font-size: 11px;
+                color: #444;
+                text-align: center;
+                padding: 24px;
+            }
+
+            .weather-widget {
+                background: #0a0a0a;
+                border: 1px solid #1a1a1a;
+                border-radius: 6px;
+                padding: 5px 7px;
+                width: 100%;
+            }
+            .weather-widget .label-row {
+                border: none;
+                margin-bottom: 2px;
+                padding-bottom: 0;
+            }
+            .weather-body {
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+                margin-top: 8px;
+            }
+            .weather-main {
+                font-size: 14px;
+                color: #fff;
+            }
+            .weather-detail {
+                font-size: 9px;
+                color: #777;
+            }
+            .weather-fc {
+                display: flex;
+                gap: 6px;
+                font-size: 9px;
+                color: #888;
+                margin-top: 8px;
+            }
+            .weather-desc {
+                font-size: 9px;
+                color: #555;
+                margin-left: 2px;
+            }
+            .wc-city {
+                display: inline-flex;
+                align-items: center;
+                gap: 3px;
+                font-size: 8px;
+                letter-spacing: .5px;
+                padding: 1px 4px;
+                background: #0a0a0a;
+                border: 1px solid #1a1a1a;
+                color: #555;
+                font-family: "JetBrains Mono", monospace;
+                border-radius: 3px;
+                text-transform: uppercase;
+                transition: all 0.15s;
+                cursor: default;
+            }
+            .wc-city:hover {
+                border-color: #333;
+                color: #888;
+            }
+            .wc-city.active {
+                border-color: #444;
+                color: #ccc;
+            }
+            .wc-rm {
+                cursor: pointer;
+                color: #555;
+                font-size: 10px;
+                line-height: 1;
+                opacity: 0.5;
+            }
+            .aw-link {
+                color: #888;
+                text-decoration: none;
+                display: block;
+                padding: 2px 0;
+                border-bottom: 1px solid #111;
+                font-size: 10px;
+                line-height: 1.3;
+            }
+            .aw-link:hover {
+                color: #ccc;
+            }
+            .aw-link.new {
+                color: #bbb;
+            }
+            .aw-dot {
+                display: inline-block;
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #c43a3a;
+                margin-right: 5px;
+                flex-shrink: 0;
+            }
+            .np-widget {
+                background: #0a0a0a;
+                border: 1px solid #1a1a1a;
+                border-radius: 6px;
+                padding: 8px 10px;
+                width: 100%;
+            }
+            .np-widget .label-row {
+                border: none;
+                margin-bottom: 2px;
+                padding-bottom: 0;
+            }
+            .np-inner {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+            }
+            .np-art {
+                width: 36px;
+                height: 36px;
+                border-radius: 4px;
+                background: #111;
+                flex-shrink: 0;
+                overflow: hidden;
+            }
+            .np-art img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+            .np-info {
+                flex: 1;
+                min-width: 0;
+            }
+            .np-track {
+                font-size: 12px;
+                color: #eee;
+                font-weight: 600;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .np-artist {
+                font-size: 10px;
+                color: #777;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .np-status {
+                font-size: 9px;
+                color: #555;
+            }
+            .np-status.playing {
+                color: #4caf50;
+            }
+            #weatherTarget .np-widget { padding: 8px 10px; border-radius: 8px; }
+            #weatherTarget .label { font-size: 12px; margin-bottom: 10px; letter-spacing: 2.5px; }
+            #weatherTarget .np-track { font-size: 13px; margin-bottom: 2px; }
+            #weatherTarget .np-artist { font-size: 10px; }
+            #weatherTarget .np-art { width: 40px; height: 40px; border-radius: 5px; }
+            #weatherTarget .np-inner { gap: 10px; }
+            #weatherTarget .np-status { font-size: 9px; margin-top: 2px; }
+            #weatherTarget .weather-widget { padding: 8px 10px; border-radius: 8px; }
+            #weatherTarget .weather-main { font-size: 15px; }
+            #weatherTarget .weather-detail { font-size: 11px; }
+            #weatherTarget .weather-desc { font-size: 11px; }
+            #weatherTarget .weather-fc { font-size: 11px; gap: 6px; }
+            .modal-bg {
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.8);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                z-index: 100;
+            }
+            .modal-bg.open {
+                display: flex;
+            }
+            .modal {
+                background: #0d0d0d;
+                border: 1px solid #1a1a1a;
+                border-radius: 10px;
+                padding: 32px;
+                width: 380px;
+                max-width: 90vw;
+            }
+            .sr-item {
+                padding: 10px 16px;
+                cursor: pointer;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 13px;
+                color: #ccc;
+                border-bottom: 1px solid #181818;
+            }
+            .sr-item:last-child { border-bottom: 0; }
+            .sr-item:hover, .sr-item.sel { background: #1a1a1a; color: #fff; }
+            .sr-item .sr-group { font-size: 9px; color: #555; letter-spacing: 1px; text-transform: uppercase; }
+            #searchResults { scrollbar-width: none; }
+            #searchResults::-webkit-scrollbar { display: none; }
+            .modal-title {
+                font-size: 12px;
+                font-weight: 600;
+                color: #fff;
+                margin-bottom: 20px;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+            .fl {
+                margin-bottom: 16px;
+            }
+            .fl label {
+                display: block;
+                font-size: 9px;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                color: #666;
+                margin-bottom: 4px;
+            }
+            .fl input {
+                width: 100%;
+                padding: 10px 12px;
+                background: #000;
+                border: 1px solid #1a1a1a;
+                border-radius: 4px;
+                color: #ccc;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 12px;
+                transition: border-color 0.2s;
+            }
+            .fl input:focus {
+                outline: none;
+                border-color: #333;
+            }
+            .fl select {
+                width: 100%;
+                padding: 10px 12px;
+                background: #000;
+                border: 1px solid #1a1a1a;
+                border-radius: 4px;
+                color: #ccc;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 12px;
+                appearance: none;
+                cursor: pointer;
+            }
+            .fl select:focus {
+                outline: none;
+                border-color: #333;
+            }
+            .form-btns {
+                display: flex;
+                gap: 10px;
+                margin-top: 24px;
+            }
+            .form-btns .bm-btn {
+                flex: 1;
+                padding: 10px;
+                text-align: center;
+                font-size: 11px;
+            }
+            .form-btns .bm-btn.primary {
+                background: #151515;
+                color: #fff;
+                border-color: #333;
+            }
+            .form-btns .bm-btn.primary:hover {
+                background: #1f1f1f;
+            }
+            .mgmt-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 12px;
+                background: #050505;
+                border: 1px solid #1a1a1a;
+                border-radius: 4px;
+                margin-bottom: 8px;
+                gap: 12px;
+            }
+            .mgmt-info {
+                flex: 1;
+                min-width: 0;
+            }
+            .mgmt-name {
+                font-size: 12px;
+                font-weight: 600;
+                color: #fff;
+                margin-bottom: 2px;
+            }
+            .mgmt-url {
+                font-size: 10px;
+                color: #666;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .mgmt-actions {
+                display: flex;
+                gap: 6px;
+                flex-shrink: 0;
+            }
+            .mgmt-list {
+                max-height: 340px;
+                overflow-y: auto;
+            }
+
+            .bottom-row {
+                display: none;
+            }
+            .top-header {
+                display: none;
+            }
+            .bm-section {
+                margin-top: 50px;
+            }
+
+            /* LARGE: >1400px */
+            @media (min-width: 1400px) {
+                body { align-items: center; justify-content: center; padding: 0; }
+                .layout {
+                    gap: 80px;
+                    padding: 48px 40px;
+                    justify-content: center;
+                    max-width: 1400px;
+                    margin: 0 auto;
+                }
+                body { font-size: 13px; }
+                .leftbar { gap: 22px; }
+                .sidebar { gap: 22px; }
+                .activity-widget,
+                .weather-widget,
+                .np-widget { padding: 8px 10px; }
+                .np-track { font-size: 11px; }
+                .np-art { width: 32px; height: 32px; }
+                .np-inner { gap: 8px; }
+                .bm-head { margin-bottom: 24px; padding-bottom: 16px; }
+                .wc-city { font-size: 7px; padding: 2px 5px; }
+                .aw-link { padding: 4px 0; font-size: 11px; line-height: 1.5; }
+            }
+
+            /* MEDIUM: 900-1399px */
+            @media (max-width: 1399px) and (min-width: 900px) {
+                body { align-items: center; justify-content: center; padding: 0; }
+                .ascii-art {
+                    font-size: clamp(7px, 0.9vw, 11px);
+                }
+                .layout {
+                    gap: 28px;
+                    padding: 100px 20px;
+                    justify-content: center;
+                    max-width: 1200px;
+                    margin: 0 auto;
+                }
+                .leftbar {
+                    width: 180px;
+                    gap: 12px;
+                }
+                .sidebar {
+                    width: 150px;
+                    gap: 12px;
+                }
+                .activity-widget,
+                .weather-widget,
+                .np-widget {
+                    padding: 8px 10px;
+                    border-radius: 6px;
+                    font-size: 10px;
+                }
+                .label-row {
+                    margin-bottom: 6px;
+                    padding-bottom: 4px;
+                }
+                .label {
+                    font-size: 8px;
+                }
+                .activity-widget .app {
+                    font-size: 11.5px;
+                    margin-bottom: 2px;
+                }
+                .activity-widget .meter {
+                    font-size: 9.5px;
+                }
+                .wc-cities {
+                    gap: 2px;
+                    margin-bottom: 3px;
+                }
+                .wc-city {
+                    padding: 1px 4px;
+                    font-size: 7px;
+                }
+                .weather-main {
+                    font-size: 13px;
+                }
+                .weather-detail {
+                    font-size: 9px;
+                }
+                .weather-fc {
+                    gap: 6px;
+                    margin-top: 4px;
+                    padding-top: 4px;
+                    font-size: 9px;
+                }
+                .np-inner {
+                    gap: 5px;
+                }
+                .np-art {
+                    width: 22px;
+                    height: 22px;
+                }
+                .np-track {
+                    font-size: 8px;
+                }
+                .np-artist {
+                    font-size: 7px;
+                }
+                .gh-label {
+                    margin-bottom: 6px;
+                    font-size: 9px;
+                }
+                .gh-grid {
+                    grid-auto-rows: 10px;
+                    gap: 1.5px;
+                }
+                .gh-cell {
+                    height: 10px;
+                }
+                .gh-legend {
+                    margin-top: 4px;
+                    font-size: 7px;
+                }
+                .bm-head {
+                    margin-bottom: 12px;
+                    padding-bottom: 8px;
+                }
+                .bm-title {
+                    font-size: 10px;
+                }
+                .bm-row {
+                    gap: 8px;
+                }
+                .bm-row-label {
+                    min-width: 42px;
+                    font-size: 8px;
+                }
+                .bm-pill {
+                    padding: 2px 8px;
+                    font-size: 10px;
+                    border-radius: 10px;
+                    line-height: 1.4;
+                }
+                .bm-section {
+                    margin-top: 0;
+                }
+            }
+
+            @media (max-width: 900px) {
+                #leftArchNews,
+                #sideHeatmap {
+                    display: none !important;
+                }
+                .ascii-art {
+                    font-size: clamp(7px, 0.9vw, 11px);
+                }
+                .layout {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 20px;
+                    padding: 100px 16px;
+                }
+                .leftbar,
+                .sidebar {
+                    width: 100%;
+                    max-width: none;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                    gap: 12px;
+                }
+                .leftbar > *,
+                .sidebar > * {
+                    flex: 1 1 140px;
+                    min-width: 140px;
+                }
+                .main {
+                    order: -1;
+                }
+                .header {
+                    padding-bottom: 16px;
+                }
+                .bm-section {
+                    margin-top: 20px;
+                }
+                .np-widget { padding: 10px 12px; }
+                .np-track { font-size: 13px; }
+                .np-artist { font-size: 11px; }
+                .np-art { width: 40px; height: 40px; }
+                .np-inner { gap: 12px; }
+                .label { font-size: 11px; }
+            }
+            @media (max-width: 600px) {
+                #leftArchNews,
+                #sideHeatmap {
+                    display: none !important;
+                }
+                .leftbar,
+                .sidebar {
+                    flex-direction: column;
+                }
+                .leftbar > *,
+                .sidebar > * {
+                    flex: none;
+                    width: 100%;
+                }
+                .layout {
+                    padding: 10px;
+                    gap: 12px;
+                }
+                .ascii-art {
+                    font-size: clamp(6px, 0.8vw, 9px);
+                }
+                .bm-pill {
+                    padding: 2px 6px;
+                    font-size: 9px;
+                    border-radius: 8px;
+                }
+                .bm-row-label {
+                    min-width: 36px;
+                    font-size: 7px;
+                }
+                .weather-widget {
+                    padding: 4px 6px;
+                }
+                .np-widget {
+                    padding: 8px 10px;
+                }
+                .np-art {
+                    width: 36px;
+                    height: 36px;
+                }
+                .np-track {
+                    font-size: 12px;
+                }
+                .np-artist {
+                    font-size: 10px;
+                }
+            }
+        </style>
+    <link rel="icon" href="favicon.png" />
+    </head>
+    <body>
+        <div class="layout">
+            <div class="leftbar">
+                <div class="weather-widget" id="weatherWidget">
+                    <div class="label-row">
+                        <span class="label">weather</span>
+                        <button class="bm-btn" id="wcPopupBtn" style="font-size:7px;padding:1px 6px;border-radius:3px;border-color:#1a1a1a;color:#555;letter-spacing:1px;">+ add city</button>
+                    </div>
+                    <div class="wc-cities" id="wcCities"></div>
+                    <div class="weather-body">
+                        <div class="weather-main" id="weatherMain">--</div>
+                        <div class="weather-detail" id="weatherDetail"></div>
+                        <span class="weather-desc" id="weatherDesc"></span>
+                    </div>
+                    <div class="weather-fc" id="weatherFc"></div>
+                </div>
+                <div class="np-widget" id="npWidget">
+                    <div class="label-row">
+                        <span class="label">now playing</span>
+                    </div>
+                    <div class="np-inner" id="npInner">
+                        <div class="np-art" id="npArt"></div>
+                        <div class="np-info">
+                            <div class="np-track" id="npTrack">—</div>
+                            <div class="np-artist" id="npArtist">—</div>
+                            <div class="np-status" id="npStatus">—</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-widget" id="leftArchNews">
+                    <div class="label-row">
+                        <span class="label">arch news</span>
+                        <span
+                            style="font-size: 8px; color: #555; cursor: pointer"
+                            id="markAllRead"
+                            >mark read</span
+                        >
+                    </div>
+                    <div
+                        id="hnContent"
+                        style="font-size: 10px; line-height: 1.6; color: #888"
+                    ></div>
+                </div>
+            </div>
+            <div class="main">
+                <div class="header">
+                    <pre class="ascii-art">
+██████╗  █████╗ ██╗██████╗ ██╗   ██╗    ██╗  ██╗ █████╗ ██╗     ██╗     ███████╗
+██╔══██╗██╔══██╗██║██╔══██╗╚██╗ ██╔╝    ██║  ██║██╔══██╗██║     ██║     ██╔════╝
+██████╔╝███████║██║██████╔╝ ╚████╔╝     ███████║███████║██║     ██║     ███████╗
+██╔══██╗██╔══██║██║██╔══██╗  ╚██╔╝      ██╔══██║██╔══██║██║     ██║     ╚════██║
+██████╔╝██║  ██║██║██║  ██║   ██║       ██║  ██║██║  ██║███████╗███████╗███████║
+╚═════╝ ╚═╝  ╚═╝╚═╝╚═╝  ╚═╝   ╚═╝       ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝</pre
+                    >
+                </div>
+                <div class="bm-section">
+                    <div class="bm-head">
+                        <span class="bm-title">Quick Links</span>
+                        <div class="bm-btns">
+                            <button class="bm-btn" id="addBtn">+ Add</button>
+                            <button class="bm-btn" id="editBtn">Edit</button>
+                        </div>
+                    </div>
+                    <div class="bm-grid" id="bmGrid"></div>
+                    <div class="bm-empty" id="bmEmpty" style="display: none">
+                        No bookmarks yet. Add one!
+                    </div>
+                </div>
+                <div id="weatherTarget"></div>
+            </div>
+
+            <div class="sidebar">
+                <div class="gh-section" id="sideHeatmap">
+                    <div class="gh-label">screentime</div>
+                    <div class="gh-grid" id="ghGrid"></div>
+                    <div class="gh-legend">
+                        <span>less</span>
+                        <span
+                            class="gh-legend-cell"
+                            style="background: #0d1117"
+                        ></span>
+                        <span
+                            class="gh-legend-cell"
+                            style="background: #2e0e0e"
+                        ></span>
+                        <span
+                            class="gh-legend-cell"
+                            style="background: #5c1a1a"
+                        ></span>
+                        <span
+                            class="gh-legend-cell"
+                            style="background: #8b2626"
+                        ></span>
+                        <span
+                            class="gh-legend-cell"
+                            style="background: #c43a3a"
+                        ></span>
+                        <span>more</span>
+                    </div>
+                </div>
+                <div class="activity-widget">
+                    <div class="label-row">
+                        <span class="label">rediah</span>
+                        <span class="status-dot" id="myDot"></span>
+                    </div>
+                    <div id="myContent"></div>
+                </div>
+                <div class="activity-widget">
+                    <div class="label-row">
+                        <span class="label">raikuzu</span>
+                        <span class="status-dot" id="statusDot"></span>
+                    </div>
+                    <div id="activityContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- modals and scripts unchanged -->
+        <div class="modal-bg" id="addModal">
+            <div class="modal">
+                <div class="modal-title" id="modalTitle">Add Bookmark</div>
+                <div class="fl">
+                    <label>Name</label
+                    ><input id="fName" placeholder="YouTube" />
+                </div>
+                <div class="fl">
+                    <label>URL</label
+                    ><input
+                        id="fUrl"
+                        type="url"
+                        placeholder="https://youtube.com"
+                    />
+                </div>
+                <div class="fl" style="margin-top:8px">
+                    <label>Group</label
+                    ><input id="fGroup" list="fGroupList" placeholder="General" />
+                    <datalist id="fGroupList"></datalist>
+                </div>
+                <div class="form-btns">
+                    <button class="bm-btn primary" id="fSave">Save</button>
+                    <button class="bm-btn" id="fCancel">Cancel</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-bg" id="editModal">
+            <div class="modal" style="width: 420px">
+                <div class="modal-title">Manage Bookmarks</div>
+                <div class="mgmt-list" id="mgmtList"></div>
+                <details style="margin-top:12px;font-size:12px;color:#888">
+                    <summary style="cursor:pointer;user-select:none">Manage Categories</summary>
+                    <div id="catMgmtList" style="margin-top:8px"></div>
+                </details>
+                <div class="form-btns" style="margin-top: 16px">
+                    <button class="bm-btn" id="closeEdit">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-bg" id="wcModal">
+            <div class="modal" style="width: 300px;">
+                <div class="modal-title">Add City</div>
+                <div class="fl">
+                    <label>City name</label>
+                    <input id="wcInput" placeholder="e.g. London" />
+                </div>
+                <div class="form-btns">
+                    <button class="bm-btn primary" id="wcAddBtn">Add</button>
+                    <button class="bm-btn" id="wcCancelBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="gh-tooltip" id="ghTooltip"></div>
+
+        <div class="modal-bg" id="searchModal">
+            <div class="modal" style="width: 400px; padding: 0; overflow: hidden">
+                <input id="searchInput" placeholder="Search bookmarks..." style="width:100%;border:0;background:#111;color:#ccc;font-size:14px;padding:14px 16px;outline:none;border-bottom:1px solid #222;box-sizing:border-box">
+                <div id="searchResults" style="max-height:300px;overflow-y:auto"></div>
+            </div>
+        </div>
+
+        <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+        <script>
+            const firebaseConfig = {
+                databaseURL:
+                    "https://activitywatch-dcebb-default-rtdb.asia-southeast1.firebasedatabase.app",
+            };
+            firebase.initializeApp(firebaseConfig);
+            const db = firebase.database();
+            const THEIR_KEY = "raikuzu";
+            const MY_KEY = "rediah";
+            const STALE_THRESHOLD = 20 * 60;
+            let lastData = null;
+
+            function formatStatus(d) {
+                const dot = document.getElementById("statusDot");
+                if (!d) {
+                    dot.className = "status-dot idle";
+                    return `<div class="app is-idle">____</div><div class="meter">NoLifeness <span class="value">____</span></div><div class="meter" style="color:#666">seen ____</div>`;
+                }
+                const age = (Date.now() - new Date(d.updated).getTime()) / 1000;
+                const idle = age > STALE_THRESHOLD;
+                dot.className = "status-dot " + (idle ? "idle" : "active");
+                const app = idle ? "idle" : d.app || "unknown";
+                const h = Math.floor(d.screentime / 3600),
+                    m = Math.floor((d.screentime % 3600) / 60);
+                const seen = new Date(d.updated).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                });
+                let idleStr = "";
+                if (idle) {
+                    const ih = Math.floor(age / 3600),
+                        im = Math.floor((age % 3600) / 60);
+                    idleStr = `<div class="meter" style="color:#882828">idle ${ih}h ${im}m</div>`;
+                }
+                return `<div class="app${idle ? " is-idle" : ""}">${app}</div><div class="meter">NoLifeness <span class="value">${h}h ${m}m</span></div><div class="meter" style="color:#666">seen ${seen}</div>${idleStr}`;
+            }
+            document.getElementById("activityContent").innerHTML =
+                formatStatus(null);
+            db.ref("status/" + THEIR_KEY).on("value", (s) => {
+                lastData = s.val();
+                document.getElementById("activityContent").innerHTML =
+                    formatStatus(lastData);
+            });
+            setInterval(() => {
+                if (lastData)
+                    document.getElementById("activityContent").innerHTML =
+                        formatStatus(lastData);
+            }, 2000);
+
+            function formatMy(d) {
+                const dot = document.getElementById("myDot");
+                if (!d) {
+                    dot.className = "status-dot idle";
+                    return `<div class="app is-idle">____</div><div class="meter">NoLifeness <span class="value">____</span></div><div class="meter" style="color:#666">seen ____</div>`;
+                }
+                const age = (Date.now() - new Date(d.updated).getTime()) / 1000;
+                const idle = age > STALE_THRESHOLD;
+                dot.className = "status-dot " + (idle ? "idle" : "active");
+                const app = idle ? "idle" : d.app || "unknown";
+                const h = Math.floor(d.screentime / 3600),
+                    m = Math.floor((d.screentime % 3600) / 60);
+                const seen = new Date(d.updated).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                });
+                let idleStr = "";
+                if (idle) {
+                    const ih = Math.floor(age / 3600),
+                        im = Math.floor((age % 3600) / 60);
+                    idleStr = `<div class="meter" style="color:#882828">idle ${ih}h ${im}m</div>`;
+                }
+                return `<div class="app${idle ? " is-idle" : ""}">${app}</div><div class="meter">NoLifeness <span class="value">${h}h ${m}m</span></div><div class="meter" style="color:#666">seen ${seen}</div>${idleStr}`;
+            }
+            let myLast = null;
+            document.getElementById("myContent").innerHTML = formatMy(null);
+            db.ref("status/" + MY_KEY).on("value", (s) => {
+                myLast = s.val();
+                document.getElementById("myContent").innerHTML =
+                    formatMy(myLast);
+            });
+            setInterval(() => {
+                if (myLast)
+                    document.getElementById("myContent").innerHTML =
+                        formatMy(myLast);
+            }, 2000);
+
+            function renderHeatmap(data) {
+                const days = data && data.days ? data.days : {};
+                const today = new Date();
+                const total = 366;
+                const cols = 14;
+                const rows = Math.ceil(total / cols);
+                const start = new Date(today);
+                start.setDate(start.getDate() - total + 1);
+
+                const grid = document.getElementById("ghGrid");
+                grid.innerHTML = "";
+                const tip = document.getElementById("ghTooltip");
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const idx = r * cols + c;
+                        if (idx >= total) continue;
+                        const date = new Date(start);
+                        date.setDate(date.getDate() + idx);
+                        if (date > today) continue;
+                        const key = date.toISOString().split("T")[0];
+                        const sec = days[key] || 0;
+                        let lvl = 0;
+                        if (sec > 7200) lvl = 4;
+                        else if (sec > 3600) lvl = 3;
+                        else if (sec > 1800) lvl = 2;
+                        else if (sec > 0) lvl = 1;
+                        const cell = document.createElement("div");
+                        cell.className = "gh-cell l" + lvl;
+                        cell.style.gridColumn = c + 1;
+                        cell.style.gridRow = r + 1;
+                        const mins = Math.floor(sec / 60),
+                            hrs = Math.floor(mins / 60);
+                        const label = sec ? `${hrs}h ${mins % 60}m` : "—";
+                        cell.onmouseenter = () => {
+                            tip.textContent = `${key} · ${label}`;
+                            tip.style.display = "block";
+                        };
+                        cell.onmousemove = (e) => {
+                            tip.style.left = e.clientX + 10 + "px";
+                            tip.style.top = e.clientY - 20 + "px";
+                        };
+                        cell.onmouseleave = () => (tip.style.display = "none");
+                        grid.appendChild(cell);
+                    }
+                }
+            }
+            renderHeatmap();
+            db.ref("status/" + MY_KEY).on("value", (s) =>
+                renderHeatmap(s.val()),
+            );
+
+            // Bookmarks
+            const SK = "bm";
+            const defaults = [
+                { name: "YouTube", url: "https://youtube.com", group: "Media" },
+                { name: "Discord", url: "https://discord.com", group: "Social" },
+                { name: "Reddit", url: "https://reddit.com", group: "Social" },
+                { name: "WhatsApp", url: "https://web.whatsapp.com", group: "Social" },
+                { name: "Instagram", url: "https://instagram.com", group: "Social" },
+                { name: "University", url: "https://sis.comsats.edu.pk", group: "School" },
+                { name: "Scholar", url: "https://scholar.google.com", group: "School" },
+                { name: "GitHub", url: "https://github.com", group: "Dev" },
+                { name: "Claude", url: "https://claude.ai", group: "AI" },
+                { name: "Gemini", url: "https://gemini.google.com", group: "AI" },
+                { name: "Gmail", url: "https://mail.google.com", group: "Tools" },
+                { name: "Drive", url: "https://drive.google.com", group: "Tools" },
+                { name: "Calendar", url: "https://calendar.google.com", group: "Tools" },
+                { name: "Docs", url: "https://docs.google.com", group: "Tools" },
+                { name: "Maps", url: "https://maps.google.com", group: "Tools" },
+            ];
+
+            function load() {
+                try {
+                    return JSON.parse(localStorage.getItem(SK)) || [];
+                } catch {
+                    return [];
+                }
+            }
+            function save(d) {
+                localStorage.setItem(SK, JSON.stringify(d));
+            }
+
+            let bms = load();
+            const defaultUrls = new Set(defaults.map((d) => d.url));
+            bms = bms.filter((b) => !defaultUrls.has(b.url));
+            if (!localStorage.getItem("bms_cleaned")) {
+                const gone = new Set([
+                    "https://open.spotify.com",
+                    "https://twitch.tv",
+                    "https://web.telegram.org",
+                    "https://stackoverflow.com",
+                    "https://npmjs.com",
+                    "https://chatgpt.com",
+                    "https://deepl.com",
+                    "https://figma.com",
+                    "https://notion.so",
+                ]);
+                bms = bms.filter((b) => !gone.has(b.url));
+                localStorage.setItem("bms_cleaned", "1");
+            }
+            for (const d of defaults) bms.push(d);
+            save(bms);
+            let editIdx = null;
+
+            function render() {
+                const g = document.getElementById("bmGrid");
+                const empty = document.getElementById("bmEmpty");
+                g.innerHTML = "";
+                if (!bms.length) {
+                    empty.style.display = "block";
+                    return;
+                }
+                empty.style.display = "none";
+                const order = [
+                    "Media",
+                    "Social",
+                    "School",
+                    "Dev",
+                    "AI",
+                    "Tools",
+                    "General",
+                ];
+                const groups = {};
+                bms.forEach((b) => {
+                    const grp = b.group || "General";
+                    order.includes(grp) || order.push(grp);
+                    if (!groups[grp]) groups[grp] = [];
+                    groups[grp].push(b);
+                });
+                const sorted = Object.keys(groups).sort((a, b) => {
+                    const ai = order.indexOf(a),
+                        bi = order.indexOf(b);
+                    return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+                });
+                for (const grp of sorted) {
+                    const row = document.createElement("div");
+                    row.className = "bm-row";
+                    const label = document.createElement("div");
+                    label.className = "bm-row-label";
+                    label.textContent = grp;
+                    row.appendChild(label);
+                    const links = document.createElement("div");
+                    links.className = "bm-row-links";
+                    groups[grp].forEach((b) => {
+                        const a = document.createElement("a");
+                        a.href = b.url;
+                        a.target = "_top";
+                        a.className = "bm-pill";
+                        a.textContent = b.name;
+                        links.appendChild(a);
+                    });
+                    row.appendChild(links);
+                    g.appendChild(row);
+                }
+            }
+
+            function populateFGroupList() {
+                const set = new Set(["General", "Media", "Social", "School", "Dev", "AI", "Tools"]);
+                bms.forEach(b => { if (b.group) set.add(b.group); });
+                const dl = document.getElementById("fGroupList");
+                dl.innerHTML = "";
+                set.forEach(g => {
+                    const o = document.createElement("option");
+                    o.value = g;
+                    dl.appendChild(o);
+                });
+                document.getElementById("fGroup").value = "";
+            }
+
+            function esc(s) {
+                return String(s).replace(
+                    /[&<>"']/g,
+                    (c) =>
+                        ({
+                            "&": "&amp;",
+                            "<": "&lt;",
+                            ">": "&gt;",
+                            '"': "&quot;",
+                            "'": "&#039;",
+                        })[c],
+                );
+            }
+
+            function openAdd(idx) {
+                editIdx = idx;
+                populateFGroupList();
+                document.getElementById("modalTitle").textContent =
+                    idx !== null ? "Edit Bookmark" : "Add Bookmark";
+                document.getElementById("fName").value =
+                    idx !== null ? bms[idx].name : "";
+                document.getElementById("fUrl").value =
+                    idx !== null ? bms[idx].url : "";
+                document.getElementById("fGroup").value =
+                    idx !== null ? bms[idx].group || "General" : "General";
+                document.getElementById("addModal").classList.add("open");
+                document.getElementById("fName").focus();
+            }
+            function closeAdd() {
+                document.getElementById("addModal").classList.remove("open");
+                editIdx = null;
+            }
+
+            function openManage() {
+                const list = document.getElementById("mgmtList");
+                list.innerHTML = "";
+                bms.forEach((b, i) => {
+                    const d = document.createElement("div");
+                    d.className = "mgmt-item";
+                    d.innerHTML = `
+                    <div class="mgmt-info">
+                        <div class="mgmt-name">${esc(b.name)}</div>
+                        <div class="mgmt-url">${esc(b.group || "General")} · ${esc(b.url)}</div>
+                    </div>
+                    <div class="mgmt-actions">
+                        <button class="bm-btn" style="font-size:9px;padding:5px 10px" data-edit="${i}">Edit</button>
+                        <button class="bm-btn" style="font-size:9px;padding:5px 10px;color:#ff6666" data-del="${i}">Del</button>
+                    </div>`;
+                    d.querySelector(`[data-edit="${i}"]`).onclick = () => {
+                        closeManage();
+                        openAdd(i);
+                    };
+                    d.querySelector(`[data-del="${i}"]`).onclick = () => {
+                        bms.splice(i, 1);
+                        save(bms);
+                        render();
+                        openManage();
+                    };
+                    list.appendChild(d);
+                });
+                renderCatMgmt();
+                document.getElementById("editModal").classList.add("open");
+            }
+            function renderCatMgmt() {
+                const catSet = new Set();
+                bms.forEach(b => catSet.add(b.group || "General"));
+                const container = document.getElementById("catMgmtList");
+                container.innerHTML = "";
+                if (!catSet.size) { container.textContent = "No categories."; return; }
+                catSet.forEach(g => {
+                    const row = document.createElement("div");
+                    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #222";
+                    const label = document.createElement("span");
+                    label.textContent = g + " (" + bms.filter(b => (b.group||"General")===g).length + ")";
+                    const del = document.createElement("button");
+                    del.textContent = "Delete";
+                    del.className = "bm-btn";
+                    del.style.cssText = "font-size:9px;padding:3px 8px;color:#ff6666";
+                    del.onclick = () => {
+                        if (!confirm(`Delete category "${g}" and all its bookmarks?`)) return;
+                        for (let i = bms.length - 1; i >= 0; i--)
+                            if ((bms[i].group || "General") === g) bms.splice(i, 1);
+                        save(bms);
+                        render();
+                        openManage();
+                    };
+                    row.appendChild(label);
+                    row.appendChild(del);
+                    container.appendChild(row);
+                });
+            }
+            function closeManage() {
+                document.getElementById("editModal").classList.remove("open");
+            }
+
+            document.getElementById("addBtn").onclick = () => openAdd(null);
+            document.getElementById("editBtn").onclick = openManage;
+            document.getElementById("fCancel").onclick = closeAdd;
+            document.getElementById("closeEdit").onclick = closeManage;
+            document.getElementById("addModal").onclick = (e) => {
+                if (e.target === e.currentTarget) closeAdd();
+            };
+            document.getElementById("editModal").onclick = (e) => {
+                if (e.target === e.currentTarget) closeManage();
+            };
+            document.getElementById("fSave").onclick = () => {
+                const n = document.getElementById("fName").value.trim();
+                const u = document.getElementById("fUrl").value.trim();
+                const g = document.getElementById("fGroup").value.trim() || "General";
+                if (!n || !u) return;
+                const entry = { name: n, url: u, group: g };
+                if (editIdx !== null) bms[editIdx] = entry;
+                else bms.push(entry);
+                save(bms);
+                render();
+                closeAdd();
+            };
+
+            // Fuzzy search
+            let searchQuery = "";
+            let searchTimer = null;
+            let selIdx = -1;
+
+            function fuzzyMatch(q, s) {
+                if (!q) return false;
+                q = q.toLowerCase();
+                s = s.toLowerCase();
+                let qi = 0;
+                for (let i = 0; i < s.length && qi < q.length; i++)
+                    if (s[i] === q[qi]) qi++;
+                return qi === q.length;
+            }
+
+            function doSearch(q) {
+                const results = [];
+                const ql = q.trim().toLowerCase();
+                if (ql) {
+                    if (fuzzyMatch(ql, "weather")) {
+                        const city = selCity || "Islamabad";
+                        results.push({ type: "action", name: "Weather for " + city, url: "https://google.com/search?q=weather+" + encodeURIComponent(city), group: "⟫ action" });
+                    }
+                    bms.forEach(b => {
+                        const name = b.name || "";
+                        const url = b.url || "";
+                        const group = b.group || "General";
+                        if (fuzzyMatch(ql, name) || fuzzyMatch(ql, url) || fuzzyMatch(ql, group))
+                            results.push({ type: "bm", name: b.name, url: b.url, group: b.group || "General" });
+                    });
+                }
+                const container = document.getElementById("searchResults");
+                container.innerHTML = "";
+                if (!results.length) {
+                    container.innerHTML = '<div style="padding:20px 16px;color:#555;font-size:12px;text-align:center">No results</div>';
+                    selIdx = -1;
+                    return;
+                }
+                selIdx = 0;
+                results.forEach((r, i) => {
+                    const d = document.createElement("div");
+                    d.className = "sr-item" + (i === 0 ? " sel" : "");
+                    d.innerHTML = `<span>${r.name}</span><span class="sr-group">${r.group}</span>`;
+                    d.onclick = () => window.location.href = r.url;
+                    d.onmouseenter = () => {
+                        container.querySelectorAll(".sr-item").forEach(el => el.classList.remove("sel"));
+                        d.classList.add("sel");
+                        selIdx = i;
+                    };
+                    container.appendChild(d);
+                });
+            }
+
+            function openSearch() {
+                document.getElementById("searchModal").classList.add("open");
+                const inp = document.getElementById("searchInput");
+                inp.value = searchQuery;
+                inp.focus();
+                inp.setSelectionRange(inp.value.length, inp.value.length);
+                doSearch(searchQuery);
+            }
+
+            function closeSearch() {
+                document.getElementById("searchModal").classList.remove("open");
+                searchQuery = "";
+                clearTimeout(searchTimer);
+            }
+
+            function selectResult(dir) {
+                const items = document.querySelectorAll("#searchResults .sr-item");
+                if (!items.length) return;
+                items.forEach(el => el.classList.remove("sel"));
+                selIdx = Math.max(0, Math.min(selIdx + dir, items.length - 1));
+                items[selIdx].classList.add("sel");
+                items[selIdx].scrollIntoView({ block: "nearest" });
+            }
+
+            function activateResult() {
+                const sel = document.querySelector("#searchResults .sr-item.sel");
+                if (sel) sel.click();
+            }
+
+            document.getElementById("searchInput").addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                doSearch(searchQuery);
+            });
+            document.getElementById("searchInput").addEventListener("keydown", (e) => {
+                if (e.key === "Enter") { e.preventDefault(); activateResult(); }
+                if (e.key === "ArrowDown") { e.preventDefault(); selectResult(1); }
+                if (e.key === "ArrowUp") { e.preventDefault(); selectResult(-1); }
+            });
+            document.getElementById("searchModal").onclick = (e) => {
+                if (e.target === e.currentTarget) closeSearch();
+            };
+
+            document.addEventListener("keydown", (e) => {
+                const searchOpen = document.getElementById("searchModal").classList.contains("open");
+                if (e.key === "Escape") {
+                    if (searchOpen) { closeSearch(); e.preventDefault(); }
+                    else { closeAdd(); closeManage(); }
+                    return;
+                }
+                if (searchOpen) return;
+                if (e.key === "Enter" || e.key === "Backspace") return;
+                const active = document.activeElement;
+                if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT")) return;
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                if (e.key.length === 1) {
+                    searchQuery += e.key;
+                    clearTimeout(searchTimer);
+                    searchTimer = setTimeout(() => { searchQuery = ""; }, 2000);
+                    const q = searchQuery.toLowerCase();
+                    if (q === "weather") {
+                        const city = selCity || "Islamabad";
+                        window.location.href = "https://google.com/search?q=weather+" + encodeURIComponent(city);
+                        return;
+                    }
+                    // Direct bookmark match: if query matches a single bookmark name, go straight there
+                    const directHit = bms.find(b => b.name && b.name.toLowerCase() === q);
+                    if (directHit) { window.location.href = directHit.url; return; }
+                    openSearch();
+                    e.preventDefault();
+                }
+            });
+
+            render();
+
+            // Weather
+            const WCK = "wcities";
+            function loadCities() {
+                try {
+                    return (
+                        JSON.parse(localStorage.getItem(WCK)) || [
+                            "Islamabad",
+                            "Nowshera",
+                        ]
+                    );
+                } catch {
+                    return ["Islamabad", "Nowshera"];
+                }
+            }
+            function saveCities(d) {
+                localStorage.setItem(WCK, JSON.stringify(d));
+            }
+            let cities = loadCities();
+            let selCity = cities.includes(localStorage.getItem("wcity")) ? localStorage.getItem("wcity") : cities[0];
+
+            function renderCities() {
+                const el = document.getElementById("wcCities");
+                el.innerHTML = "";
+                cities.forEach((c) => {
+                    const b = document.createElement("span");
+                    b.className = "wc-city" + (c === selCity ? " active" : "");
+                    const t = document.createElement("span");
+                    t.textContent = c;
+                    t.style.cursor = "pointer";
+                    t.onclick = () => {
+                        selCity = c;
+                        localStorage.setItem("wcity", c);
+                        renderCities();
+                        fetchWeather();
+                    };
+                    b.appendChild(t);
+                    const x = document.createElement("span");
+                    x.textContent = "×";
+                    x.className = "wc-rm";
+                    x.onclick = (e) => {
+                        e.stopPropagation();
+                        cities = cities.filter((x2) => x2 !== c);
+                        saveCities(cities);
+                        if (selCity === c) selCity = cities[0] || "";
+                        renderCities();
+                        if (selCity) fetchWeather();
+                    };
+                    b.appendChild(x);
+                    el.appendChild(b);
+                });
+            }
+
+            function fetchWeather() {
+                const icons = {
+                    113:"☀",116:"⛅",119:"☁",122:"☁",
+                    143:"🌫",176:"🌦",179:"🌨",182:"🌧",
+                    185:"🌧",200:"⛈",227:"🌨",230:"🌨",
+                    248:"🌫",260:"🌫",263:"🌦",266:"🌦",
+                    281:"🌧",284:"🌧",293:"🌦",296:"🌦",
+                    299:"🌧",302:"🌧",305:"🌧",308:"🌧",
+                    311:"🌧",314:"🌧",317:"🌨",320:"🌨",
+                    323:"🌨",326:"🌨",329:"🌨",332:"🌨",
+                    335:"🌨",338:"🌨",350:"🌧",353:"🌦",
+                    356:"🌧",359:"🌧",362:"🌨",365:"🌨",
+                    368:"🌨",371:"🌨",374:"🌧",377:"🌧",
+                    386:"⛈",389:"⛈",392:"⛈",395:"⛈"
+                };
+                fetch("https://wttr.in/" + selCity + "?format=j1")
+                    .then((r) => r.json())
+                    .then((d) => {
+                        const c = d.current_condition[0];
+                        const t0 = d.weather[0];
+                        const icon = icons[c.weatherCode] || "";
+                        const desc = c.weatherDesc[0].value;
+                        const mainEl = document.getElementById("weatherMain");
+                        mainEl.textContent = icon + " " + c.temp_C + "°";
+                        document.getElementById("weatherDesc").textContent = desc;
+                        document.getElementById("weatherDetail").innerHTML =
+                            "H:" + t0.maxtempC + "° L:" + t0.mintempC + "°";
+                        const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+                        const fc = document.getElementById("weatherFc");
+                        fc.innerHTML = "";
+                        for (let i = 1; i <= 2; i++) {
+                            const day = d.weather[i];
+                            if (!day) continue;
+                            const s = document.createElement("span");
+                            const ic = icons[day.weatherCode] || "";
+                            s.textContent = ic + " " + days[new Date(day.date).getDay()] + " " + day.maxtempC + "°/" + day.mintempC + "°";
+                            s.title = (day.weatherDesc && day.weatherDesc[0] && day.weatherDesc[0].value) || "";
+                            fc.appendChild(s);
+                        }
+                    })
+                    .catch(() => {
+                        document.getElementById("weatherMain").textContent =
+                            "\u2014";
+                        document.getElementById("weatherDesc").textContent = "";
+                    });
+            }
+
+            document.getElementById('wcPopupBtn').onclick = () => {
+                document.getElementById('wcModal').classList.add('open');
+                document.getElementById('wcInput').value = '';
+                document.getElementById('wcInput').focus();
+            };
+            document.getElementById('wcCancelBtn').onclick = () => {
+                document.getElementById('wcModal').classList.remove('open');
+            };
+            document.getElementById('wcModal').onclick = e => {
+                if (e.target === e.currentTarget) document.getElementById('wcModal').classList.remove('open');
+            };
+            document.getElementById("wcAddBtn").onclick = () => {
+                const v = document.getElementById("wcInput").value.trim();
+                if (!v) return;
+                const n = v.charAt(0).toUpperCase() + v.slice(1).toLowerCase();
+                if (!cities.includes(n)) {
+                    cities.push(n);
+                    saveCities(cities);
+                }
+                selCity = n;
+                document.getElementById("wcInput").value = "";
+                document.getElementById('wcModal').classList.remove('open');
+                renderCities();
+                fetchWeather();
+            };
+            document.getElementById("wcInput").addEventListener("keydown", (e) => {
+                if (e.key === "Enter") document.getElementById("wcAddBtn").click();
+            });
+
+            renderCities();
+            fetchWeather();
+
+            // Last.fm
+            const FM_USER = "NotRediah";
+            const FM_KEY = "b187a88981ad80de67b672b524d65965";
+            function fetchFM() {
+                fetch(
+                    "https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=" +
+                        FM_USER +
+                        "&api_key=" +
+                        FM_KEY +
+                        "&format=json&limit=1",
+                )
+                    .then((r) => r.json())
+                    .then((d) => {
+                        const t = d.recenttracks.track[0];
+                        const playing =
+                            t["@attr"] && t["@attr"].nowplaying === "true";
+                        if (!playing) {
+                            document.getElementById("npTrack").textContent =
+                                "—";
+                            document.getElementById("npArtist").textContent =
+                                "—";
+                            document.getElementById("npArt").innerHTML = "";
+                            document.getElementById("npStatus").textContent =
+                                "—";
+                            return;
+                        }
+                        document.getElementById("npTrack").textContent = t.name;
+                        document.getElementById("npArtist").textContent =
+                            t.artist["#text"];
+                        const img = t.image[3]["#text"];
+                        document.getElementById("npArt").innerHTML = img
+                            ? '<img src="' + img + '" />'
+                            : "";
+                        const el = document.getElementById("npStatus");
+                        el.textContent = "now playing";
+                        el.className = "np-status playing";
+                    })
+                    .catch(() => {});
+            }
+            fetchFM();
+            setInterval(fetchFM, 15000);
+
+            // ArchWiki
+            const READ_KEY = "archread";
+            function getRead() {
+                try {
+                    return JSON.parse(localStorage.getItem(READ_KEY)) || {};
+                } catch {
+                    return {};
+                }
+            }
+            function markRead(url) {
+                const r = getRead();
+                r[url] = 1;
+                localStorage.setItem(READ_KEY, JSON.stringify(r));
+            }
+            function markAllRead() {
+                document.querySelectorAll(".aw-link").forEach((a) => {
+                    markRead(a.dataset.url);
+                    a.classList.remove("new");
+                    a.querySelector(".aw-dot")?.remove();
+                });
+            }
+            document.getElementById("markAllRead").onclick = markAllRead;
+            function fetchAW() {
+                fetch(
+                    "https://api.rss2json.com/v1/api.json?rss_url=https://archlinux.org/feeds/news/",
+                )
+                    .then((r) => r.json())
+                    .then((d) => {
+                        const read = getRead();
+                        const el = document.getElementById("hnContent");
+                        el.innerHTML = d.items
+                            .slice(0, 20)
+                            .map((i) => {
+                                const visited = read[i.link];
+                                return (
+                                    '<a href="' +
+                                    i.link +
+                                    '" target="_top" class="aw-link' +
+                                    (visited ? "" : " new") +
+                                    '" data-url="' +
+                                    i.link +
+                                    '">' +
+                                    (visited
+                                        ? '<span style="display:inline-block;width:6px;margin-right:5px"></span>'
+                                        : '<span class="aw-dot"></span>') +
+                                    i.title +
+                                    "</a>"
+                                );
+                            })
+                            .join("");
+                        el.querySelectorAll(".aw-link").forEach((a) => {
+                            a.onclick = () => {
+                                markRead(a.dataset.url);
+                                a.classList.remove("new");
+                                a.querySelector(".aw-dot")?.remove();
+                            };
+                        });
+                    })
+                    .catch(() => {});
+            }
+            fetchAW();
+            setInterval(fetchAW, 300000);
+
+            // Move weather + now-playing to main on desktop
+            const weatherEl = document.getElementById('weatherWidget');
+            const npEl = document.getElementById('npWidget');
+            const weatherTarget = document.getElementById('weatherTarget');
+            const weatherOrig = weatherEl.parentNode;
+            const npOrig = npEl.parentNode;
+            function repoWeather() {
+                const wide = window.innerWidth >= 900;
+                if (wide && weatherTarget) {
+                    weatherTarget.style.display = 'flex';
+                    weatherTarget.style.gap = '24px';
+                    weatherTarget.style.marginTop = '40px';
+                    weatherEl.style.flex = '1';
+                    npEl.style.flex = '1';
+                    if (weatherEl.parentNode !== weatherTarget) weatherTarget.appendChild(weatherEl);
+                    if (npEl.parentNode !== weatherTarget) weatherTarget.appendChild(npEl);
+                } else {
+                    weatherTarget.style.display = '';
+                    weatherTarget.style.gap = '';
+                    weatherTarget.style.marginTop = '';
+                    weatherEl.style.flex = '';
+                    npEl.style.flex = '';
+                    if (weatherEl.parentNode !== weatherOrig) weatherOrig.insertBefore(weatherEl, weatherOrig.querySelector('.np-widget'));
+                    if (npEl.parentNode !== npOrig) npOrig.insertBefore(npEl, npOrig.querySelector('#leftArchNews'));
+                }
+            }
+            repoWeather();
+            window.addEventListener('resize', repoWeather);
+        </script>
+    </body>
+</html>
