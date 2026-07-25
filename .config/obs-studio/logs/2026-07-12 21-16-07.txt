@@ -1,0 +1,223 @@
+21:16:07.947: Crash or unclean shutdown detected
+21:16:10.131: [Safe Mode] Normal launch selected, loading third-party plugins is enabled
+21:16:10.134: Using EGL/X11
+21:16:10.134: CPU Name: AMD Ryzen 5 PRO 7545U w/ Radeon 740M Graphics
+21:16:10.134: CPU Speed: 1004.769MHz
+21:16:10.136: Physical Cores: 6, Logical Cores: 12
+21:16:10.136: Physical Memory: 15254MB Total, 11276MB Free
+21:16:10.136: Kernel Version: Linux 7.0.14-arch1-1
+21:16:10.136: Distribution: "Arch Linux" Unknown
+21:16:10.136: Desktop Environment: i3 (i3)
+21:16:10.136: Session Type: x11
+21:16:10.136: Window System: X11.0, Vendor: The X.Org Foundation, Version: 1.21.1
+21:16:10.142: Current Date/Time: 2026-07-12, 09:16:10 PM
+21:16:10.142: Browser Hardware Acceleration: true
+21:16:10.142: Qt Version: 6.11.1 (runtime), 6.11.1 (compiled)
+21:16:10.142: Portable mode: false
+21:16:10.186: OBS 32.1.2 (linux)
+21:16:10.186: ---------------------------------
+21:16:10.188: ---------------------------------
+21:16:10.189: audio settings reset:
+21:16:10.189: 	samples per sec: 48000
+21:16:10.189: 	speakers:        2
+21:16:10.189: 	max buffering:   960 milliseconds
+21:16:10.189: 	buffering type:  dynamically increasing
+21:16:10.194: ---------------------------------
+21:16:10.194: Initializing OpenGL...
+21:16:10.324: Loading up OpenGL on adapter AMD AMD Radeon 740M Graphics (radeonsi, phoenix2, ACO, DRM 3.64, 7.0.14-arch1-1)
+21:16:10.324: OpenGL loaded successfully, version 4.6 (Core Profile) Mesa 26.1.3-arch1.2, shading language 4.60
+21:16:10.621: ---------------------------------
+21:16:10.621: video settings reset:
+21:16:10.621: 	base resolution:   1920x1200
+21:16:10.621: 	output resolution: 1920x1200
+21:16:10.621: 	downscale filter:  Bilinear
+21:16:10.621: 	fps:               30/1
+21:16:10.621: 	format:            NV12
+21:16:10.621: 	YUV mode:          Rec. 709/Partial
+21:16:10.622: NV12 texture support enabled
+21:16:10.622: P010 texture support not available
+21:16:10.630: Audio monitoring device:
+21:16:10.630: 	name: Default
+21:16:10.630: 	id: default
+21:16:10.635: ---------------------------------
+21:16:10.639: Failed to load 'en-US' text for module: 'decklink-captions.so'
+21:16:10.644: Failed to load 'en-US' text for module: 'decklink-output-ui.so'
+21:16:10.649: A DeckLink iterator could not be created.  The DeckLink drivers may not be installed
+21:16:10.649: Failed to initialize module 'decklink.so'
+21:16:10.946: [pipewire] No capture sources available
+21:16:10.968: v4l2loopback not installed, virtual camera not registered
+21:16:11.045: VAAPI: API version 1.23
+21:16:11.048: FFmpeg VAAPI H264 encoding supported
+21:16:11.059: FFmpeg VAAPI AV1 encoding supported
+21:16:11.065: FFmpeg VAAPI HEVC encoding supported
+21:16:11.076: os_dlopen(libnvidia-encode.so.1->libnvidia-encode.so.1): libnvidia-encode.so.1: cannot open shared object file: No such file or directory
+21:16:11.076: 
+21:16:11.076: NVENC not supported
+21:16:11.076: Failed to initialize module 'obs-nvenc.so'
+21:16:11.136: [obs-websocket] [obs_module_load] you can haz websockets (Version: 5.7.3 | RPC Version: 1)
+21:16:11.136: [obs-websocket] [obs_module_load] Qt version (compile-time): 6.11.1 | Qt version (run-time): 6.11.1
+21:16:11.136: [obs-websocket] [obs_module_load] Linked ASIO Version: 103800
+21:16:11.151: [obs-websocket] [obs_module_load] Module loaded.
+21:16:11.163: ---------------------------------
+21:16:11.163:   Loaded Modules:
+21:16:11.163:     text-freetype2.so
+21:16:11.163:     rtmp-services.so
+21:16:11.163:     obs-x264.so
+21:16:11.163:     obs-websocket.so
+21:16:11.163:     obs-webrtc.so
+21:16:11.163:     obs-vst.so
+21:16:11.163:     obs-transitions.so
+21:16:11.163:     obs-qsv11.so
+21:16:11.163:     obs-outputs.so
+21:16:11.163:     obs-libfdk.so
+21:16:11.163:     obs-filters.so
+21:16:11.163:     obs-ffmpeg.so
+21:16:11.163:     linux-v4l2.so
+21:16:11.163:     linux-pulseaudio.so
+21:16:11.163:     linux-pipewire.so
+21:16:11.163:     linux-jack.so
+21:16:11.163:     linux-capture.so
+21:16:11.163:     linux-alsa.so
+21:16:11.163:     image-source.so
+21:16:11.163:     frontend-tools.so
+21:16:11.163:     decklink-output-ui.so
+21:16:11.163:     decklink-captions.so
+21:16:11.163: ---------------------------------
+21:16:11.164: ---------------------------------
+21:16:11.164: Available Encoders:
+21:16:11.164:   Video Encoders:
+21:16:11.164: 	- ffmpeg_svt_av1 (SVT-AV1)
+21:16:11.164: 	- ffmpeg_aom_av1 (AOM AV1)
+21:16:11.164: 	- ffmpeg_vaapi_tex (FFmpeg VAAPI H.264)
+21:16:11.164: 	- av1_ffmpeg_vaapi_tex (FFmpeg VAAPI AV1)
+21:16:11.164: 	- hevc_ffmpeg_vaapi_tex (FFmpeg VAAPI HEVC)
+21:16:11.164: 	- obs_x264 (x264)
+21:16:11.164:   Audio Encoders:
+21:16:11.164: 	- ffmpeg_aac (FFmpeg AAC)
+21:16:11.164: 	- ffmpeg_opus (FFmpeg Opus)
+21:16:11.164: 	- ffmpeg_pcm_s16le (FFmpeg PCM (16-bit))
+21:16:11.164: 	- ffmpeg_pcm_s24le (FFmpeg PCM (24-bit))
+21:16:11.164: 	- ffmpeg_pcm_f32le (FFmpeg PCM (32-bit float))
+21:16:11.164: 	- ffmpeg_alac (FFmpeg ALAC (24-bit))
+21:16:11.164: 	- ffmpeg_flac (FFmpeg FLAC (16-bit))
+21:16:11.164: 	- libfdk_aac (libfdk AAC)
+21:16:11.164: ==== Startup complete ===============================================
+21:16:11.214: All scene data cleared
+21:16:11.214: ------------------------------------------------
+21:16:11.230: Device for 'Audio Output Capture' source Desktop Audio is also used for audio monitoring.
+21:16:11.230: Deduplication logic is being applied to all monitored sources.
+21:16:11.230: pulse-input: Server name: 'PulseAudio (on PipeWire 1.6.7) 15.0.0'
+21:16:11.231: pulse-input: Audio format: s32le, 48000 Hz, 2 channels
+21:16:11.231: pulse-input: Started recording from 'alsa_output.pci-0000_c3_00.6.analog-stereo.monitor' (default)
+21:16:11.231: [Loaded global audio device]: 'Desktop Audio'
+21:16:11.232: pulse-input: Server name: 'PulseAudio (on PipeWire 1.6.7) 15.0.0'
+21:16:11.232: pulse-input: Audio format: s32le, 48000 Hz, 2 channels
+21:16:11.232: pulse-input: Started recording from 'alsa_input.pci-0000_c3_00.6.analog-stereo' (default)
+21:16:11.233: [Loaded global audio device]: 'Mic/Aux'
+21:16:11.233: Source ID 'pipewire-screen-capture-source' not found
+21:16:11.233: Failed to create source 'Screen Capture (PipeWire)'!
+21:16:11.234: Switched to scene 'Scene'
+21:16:11.234: ------------------------------------------------
+21:16:11.234: Loaded scenes:
+21:16:11.234: - scene 'Scene':
+21:16:11.234:     - source: 'Screen Capture (PipeWire)' (pipewire-screen-capture-source)
+21:16:11.234: ------------------------------------------------
+21:16:11.395: Device for 'Audio Output Capture' source Desktop Audio is also used for audio monitoring.
+21:16:11.395: Deduplication logic is being applied to all monitored sources.
+21:16:11.872: [rtmp-services plugin] Successfully updated file 'services.json' (version 286)
+21:16:11.872: [rtmp-services plugin] Successfully updated package (version 286)
+21:16:11.939: adding 21 milliseconds of audio buffering, total audio buffering is now 21 milliseconds (source: Desktop Audio)
+21:16:11.939: 
+21:16:32.158: User added source 'Display Capture (XSHM)' (xshm_input_v2) to scene 'Scene'
+21:16:47.029: xshm-input: Geometry 1920x1200 @ 0,0
+21:16:57.592: ---------------------------------
+21:16:57.592: [x264 encoder: 'simple_video_stream'] preset: veryfast
+21:16:57.597: [x264 encoder: 'simple_video_stream'] settings:
+21:16:57.597: 	rate_control: CBR
+21:16:57.597: 	bitrate:      3000
+21:16:57.597: 	buffer size:  3000
+21:16:57.597: 	crf:          23
+21:16:57.597: 	fps_num:      30
+21:16:57.597: 	fps_den:      1
+21:16:57.597: 	width:        1920
+21:16:57.597: 	height:       1200
+21:16:57.597: 	keyint:       250
+21:16:57.597: 
+21:16:57.614: libfdk_aac encoder created
+21:16:57.614: libfdk_aac bitrate: 160, channels: 2
+21:16:57.696: ==== Recording Start ===============================================
+21:16:57.696: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/unc/2026-07-12 21-16-57.mp4'...
+21:17:35.268: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:17:35.269: [mp4 muxer: 'simple_file_output'] Number of fragments: 8
+21:17:35.270: [mp4 muxer: 'simple_file_output'] Full moov size: 20 KiB
+21:17:35.270: [mp4 muxer: 'simple_file_output'] Final mdat size: 14062 KiB
+21:17:35.270: Output 'simple_file_output': stopping
+21:17:35.270: Output 'simple_file_output': Total frames output: 1097
+21:17:35.270: Output 'simple_file_output': Total drawn frames: 1127
+21:17:35.270: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:17:35.270: [mp4 output: 'simple_file_output'] File output complete. Finalization took 2 ms.
+21:17:35.271: ==== Recording Stop ================================================
+21:17:35.319: libfdk_aac encoder destroyed
+21:19:35.646: ---------------------------------
+21:19:35.646: [x264 encoder: 'simple_video_stream'] preset: veryfast
+21:19:35.646: [x264 encoder: 'simple_video_stream'] settings:
+21:19:35.646: 	rate_control: CBR
+21:19:35.646: 	bitrate:      3000
+21:19:35.646: 	buffer size:  3000
+21:19:35.646: 	crf:          23
+21:19:35.646: 	fps_num:      30
+21:19:35.646: 	fps_den:      1
+21:19:35.646: 	width:        1920
+21:19:35.646: 	height:       1200
+21:19:35.646: 	keyint:       250
+21:19:35.646: 
+21:19:35.668: libfdk_aac encoder created
+21:19:35.668: libfdk_aac bitrate: 160, channels: 2
+21:19:35.670: ==== Recording Start ===============================================
+21:19:35.670: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/unc/2026-07-12 21-19-35.mp4'...
+21:20:59.735: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:20:59.736: [mp4 muxer: 'simple_file_output'] Number of fragments: 13
+21:20:59.737: [mp4 muxer: 'simple_file_output'] Full moov size: 45 KiB
+21:20:59.737: [mp4 muxer: 'simple_file_output'] Final mdat size: 31982 KiB
+21:20:59.737: Output 'simple_file_output': stopping
+21:20:59.737: Output 'simple_file_output': Total frames output: 2489
+21:20:59.737: Output 'simple_file_output': Total drawn frames: 2522
+21:20:59.737: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:20:59.737: [mp4 output: 'simple_file_output'] File output complete. Finalization took 2 ms.
+21:20:59.738: ==== Recording Stop ================================================
+21:20:59.748: libfdk_aac encoder destroyed
+21:22:02.858: ---------------------------------
+21:22:02.858: [x264 encoder: 'simple_video_stream'] preset: veryfast
+21:22:02.858: [x264 encoder: 'simple_video_stream'] settings:
+21:22:02.858: 	rate_control: CBR
+21:22:02.858: 	bitrate:      3000
+21:22:02.858: 	buffer size:  3000
+21:22:02.858: 	crf:          23
+21:22:02.858: 	fps_num:      30
+21:22:02.858: 	fps_den:      1
+21:22:02.858: 	width:        1920
+21:22:02.858: 	height:       1200
+21:22:02.858: 	keyint:       250
+21:22:02.858: 
+21:22:02.864: libfdk_aac encoder created
+21:22:02.864: libfdk_aac bitrate: 160, channels: 2
+21:22:02.876: ==== Recording Start ===============================================
+21:22:02.876: [mp4 output: 'simple_file_output'] Writing Hybrid MP4/MOV file '/home/unc/2026-07-12 21-22-02.mp4'...
+21:23:32.402: [mp4 muxer: 'simple_file_output'] Flushing final fragment...
+21:23:32.402: [mp4 muxer: 'simple_file_output'] Number of fragments: 12
+21:23:32.403: [mp4 muxer: 'simple_file_output'] Full moov size: 48 KiB
+21:23:32.403: [mp4 muxer: 'simple_file_output'] Final mdat size: 34093 KiB
+21:23:32.403: Output 'simple_file_output': stopping
+21:23:32.403: Output 'simple_file_output': Total frames output: 2653
+21:23:32.403: Output 'simple_file_output': Total drawn frames: 2686
+21:23:32.404: [mp4 output: 'simple_file_output'] Waiting for file writer to finish...
+21:23:32.404: [mp4 output: 'simple_file_output'] File output complete. Finalization took 1 ms.
+21:23:32.405: ==== Recording Stop ================================================
+21:23:32.416: libfdk_aac encoder destroyed
+21:23:50.906: The X11 connection broke (error 1). Did the X11 server die?
+21:23:50.906: ==== Shutting down ==================================================
+21:23:50.915: pulse-input: Stopped recording from 'alsa_output.pci-0000_c3_00.6.analog-stereo.monitor'
+21:23:50.915: pulse-input: Got 18382 packets with 22058400 frames
+21:23:50.915: Deduplication logic stopped.
+21:23:50.915: pulse-input: Stopped recording from 'alsa_input.pci-0000_c3_00.6.analog-stereo'
+21:23:50.915: pulse-input: Got 18380 packets with 22056000 frames
